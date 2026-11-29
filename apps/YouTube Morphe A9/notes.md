@@ -3,8 +3,8 @@
 #### 🔍App varient
 </summary>
 
-▶️[YouTube-Morphe-A9_vappVer_vptchVer_gf_universal.apk](../../releases/download/YouTube-Morphe-A9_vptchVer/YouTube-Morphe-A9_vappVer_vptchVer_gf_universal.apk)
-📦[YouTube-Morphe-A9_vappVer_vptchVer_gf_universal.zip](../../releases/download/YouTube-Morphe-A9_vptchVer/YouTube-Morphe-A9_vappVer_vptchVer_gf_universal.zip)
+▶️[YouTube-Morphe-A9_v21.23.492_vptchVer_gf_universal.apk](../../releases/download/YouTube-Morphe-A9_vptchVer/YouTube-Morphe-A9_v21.23.492_vptchVer_gf_universal.apk)
+📦[YouTube-Morphe-A9_v21.23.492_vptchVer_gf_universal.zip](../../releases/download/YouTube-Morphe-A9_vptchVer/YouTube-Morphe-A9_v21.23.492_vptchVer_gf_universal.zip)
 </details>
 
 <details><summary>
@@ -36,7 +36,7 @@ Install [YTDLnis](https://github.com/deniscerri/ytdlnis/releases) for Download a
 #### 🎭ROOT Method
 </summary>
 
-📦[YouTube-Morphe-A9_vappVer_vptchVer_gf_universal.zip](../../releases/download/YouTube-Morphe-A9_vptchVer/YouTube-Morphe-A9_vappVer_vptchVer_gf_universal.zip): flash from [Magisk](https://github.com/topjohnwu/Magisk/releases)/[KernelSU](https://github.com/tiann/KernelSU)/[APatch](https://github.com/bmax121/APatch)/[MMRL](https://github.com/DerGoogler/MMRL/releases).
+📦[YouTube-Morphe-A9_v21.23.492_vptchVer_gf_universal.zip](../../releases/download/YouTube-Morphe-A9_vptchVer/YouTube-Morphe-A9_v21.23.492_vptchVer_gf_universal.zip): flash from [Magisk](https://github.com/topjohnwu/Magisk/releases)/[KernelSU](https://github.com/tiann/KernelSU)/[APatch](https://github.com/bmax121/APatch)/[MMRL](https://github.com/DerGoogler/MMRL/releases).
 
 Use 🚫[UpdateLocker](https://github.com/Xposed-Modules-Repo/ru.mike.updatelocker) [Vector](https://github.com/JingMatrix/Vector/releases)/[Xposed](https://github.com/ElderDrivers/EdXposed) module to block auto-update YouTube via Play Store if you are using -module.zip/-cs.apk
 om/JingMatrix/Vector/releases)/[Xposed](https://github.com/ElderDrivers/EdXposed) module to block auto-update YouTube via Play Store if you are using -module.zip/-cs.apk

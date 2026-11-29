@@ -203,7 +203,7 @@ loadPtch() {
 }
 
 getBra() {
-  if [ "$ptchRepoSlug" == "MorpheApp/morphe-patches" ]; then
+  if [ "$ptchRepoSlug" == "MorpheApp/morphe-patches" ] || [ "$ptchRepoSlug" == "Reseam/patches" ]; then
     bra="morphe_branding"
   elif [ "$ptchRepoSlug" == "ReVanced/revanced-patches" ]; then
     bra="revanced_branding"
@@ -232,13 +232,22 @@ dlBcp() {
   [ -f $bcpJarPath ] || dl "$dlUrl" "$bcpJarPath"
 }
 
-genBcpKey() {
+genBksKey() {
   ksPath="$workingDir/ks.keystore"; alias="PatchedGApps"; cn="PatchedGApps"; storepass="PatchedGApps"; keypass="PatchedGApps"
   [ -f $ksPath ] || { dlBcp; keytool -genkey -v -keystore "$ksPath" -storetype BKS -providerclass org.bouncycastle.jce.provider.BouncyCastleProvider -providerpath "$bcpJarPath" -alias "$alias" -keyalg RSA -sigalg SHA256withRSA -keysize 4096 -validity 70080 -dname "CN=$cn" -storepass "$storepass" -keypass "$keypass"; git add "$ksPath"; }
 }
 
+genP12Key() {
+  ksPath="$workingDir/ks.p12"; alias="PatchedGApps"; cn="PatchedGApps"; org="PatchedGApps"; storepass="PatchedGApps"; keypass="PatchedGApps"
+  [ -f $ksPath ] || { keytool -genkeypair -v -keystore "$ksPath" -storetype PKCS12 -alias "$alias" -keyalg EC -keysize 256 -sigalg SHA256withECDSA -validity 9131 -dname "CN=$cn, O=$org" -storepass "$storepass" -keypass "$keypass" -noprompt; git add "$ksPath"; }
+}
+
+BKS2P12() {
+  ([ -f $ksPath ] && [ ! -f $workingDir/ks.p12 ]) && { dlBcp; keytool -importkeystore -srckeystore "$ksPath" -srcstoretype BKS -srcstorepass "$storepass" -srcalias "$alias" -srckeypass "$keypass" -providerpath "$bcpJarPath" -providerclass org.bouncycastle.jce.provider.BouncyCastleProvider -destkeystore "$workingDir/ks.p12" -deststoretype PKCS12 -deststorepass "$storepass" -destkeypass "$keypass" -destalias "$alias" -noprompt && ksPath="$workingDir/ks.p12"; }
+}
+
 sign() {
-  genBcpKey
+  genBksKey
   apksignerJarPath="/usr/share/java/apksigner.jar"
   [ -f "/usr/bin/apksigner" ] || depInst "apksigner"
   java -cp "$apksignerJarPath:$bcpJarPath" com.android.apksigner.ApkSignerTool sign --ks "$ksPath" --ks-type BKS --ks-provider-class org.bouncycastle.jce.provider.BouncyCastleProvider --ks-key-alias "$alias" --ks-pass pass:"$storepass" --key-pass pass:"$keypass" --in "$unsignedAppPath" --out "$signedAppPath" --v4-signing-enabled false
@@ -262,7 +271,7 @@ ptchApp() {
   tag="${ass}_v${ptchVer}"
   name="${app} v${appVer} (${ptchVer})"
   [ "$app" == "YouTube Morphe" ] && mkLatest=true || mkLatest=false
-  [ "$cliRepoSlug" != "MorpheApp/morphe-desktop" ] && mkPre=true || mkPre=false
+  ([ "$cliRepoSlug" == "MorpheApp/morphe-desktop" ] || [ "$cliRepoSlug" == "Reseam/reseam" ]) && mkPre=false || mkPre=true
   {
     echo "TAG=$tag"
     echo "NAME=$name"
@@ -278,16 +287,18 @@ ptchApp() {
   fi
   ([ "$pkg" == "com.google.android.youtube" ] || [ "$pkg" == "com.google.android.apps.youtube.music" ]) && modName="${ass}_v${appVer}_v${ptchVer}_gf_${abi}.zip" || modName="${ass}_v${appVer}_v${ptchVer}_${abi}.zip"
   outModPath="$outDir/$modName"
-  genBcpKey
+  [ "$cliRepoSlug" == "Reseam/reseam" ] && genP12Key || genBksKey
   echo -e "$running Patching ${appName}_v${appVer}-${abi}..."
   if [ "$cliVer" == "3.1.4" ]; then
     java -jar $cliPath patch "$appPath" -o $outAppPath -m $intPath --options "$workingDir/apps/${app}/options.json" -b $ptchPath "${ptchrArgs[@]}" -t=$tempPath --keystore=$ksPath --password="$storepass" | tee $outDir/ptchLog.txt
   else
-    ksArgs=(--keystore=$ksPath --keystore-entry-alias="$alias" --keystore-entry-password="$keypass" --keystore-password="$storepass")
+    [ "$cliRepoSlug" == "Reseam/reseam" ] && ksArgs=(--keystore "$ksPath" --keystore-password  "$storepass") || ksArgs=(--keystore=$ksPath --keystore-entry-alias="$alias" --keystore-entry-password="$keypass" --keystore-password="$storepass")
     if [ "$cliRepoSlug" == "inotia00/revanced-cli" ]; then
       java -jar $cliPath patch -p $ptchPath -o $outAppPath "$appPath" "${ptchrArgs[@]}" -t=$tempPath -f "${ksArgs[@]}" | tee $outDir/ptchLog.txt
     elif [ "$cliRepoSlug" == "ReVanced/revanced-cli" ]; then
       java -jar $cliPath patch -p $ptchPath -b -o $outAppPath "$appPath" "${ptchrArgs[@]}" -t=$tempPath -f "${ksArgs[@]}" | tee $outDir/ptchLog.txt
+    elif [ "$cliRepoSlug" == "Reseam/reseam" ]; then
+      $cliPath patch --bundle $ptchPath --trust $($cliPath bundle list $ptchPath | grep signer | awk '{print $2}') "$appPath" --output $outAppPath "${ksArgs[@]}" | tee $outDir/ptchLog.txt
     else
       java -jar $cliPath patch -p $ptchPath -o $outAppPath "$appPath" "${ptchrArgs[@]}" --continue-on-error=true -t=$tempPath --disable-purge -f "${ksArgs[@]}" | tee $outDir/ptchLog.txt
     fi
@@ -313,6 +324,8 @@ getAppVer() {
     appVer=$(java -jar $cliPath list-versions --patches=$ptchPath -f=$pkg -x=true | sed 's/^[[:space:]]*//; s/ (.*//;' | grep -E '^[0-9]|^Any$' | sort -rV | head -n 2 | head -1)
   elif [ "$cliRepoSlug" == "ReVanced/revanced-cli" ]; then
     appVer=$(java -jar $cliPath list-versions -p=$ptchPath -b -f=$pkg | sed 's/^[[:space:]]*//; s/ (.*//;' | grep -E '^[0-9]|^Any$' | sort -rV | head -n 2 | head -1)
+  elif [ "$cliRepoSlug" == "Reseam/reseam" ]; then
+    appVer=$($cliPath bundle list $ptchPath --json | jq -r --arg pkg "$pkg" '[ .patches[].compatibility.packages[]? | select(.package == $pkg) | .versions[] ] | unique | .[]' | tail -1)
   fi
 }
 
@@ -378,7 +391,7 @@ EOF
 }
 
 mkBody() {
-  if [ "$cliRepoSlug" == "MorpheApp/morphe-desktop" ] || [ "$cliRepoSlug" == "ReVanced/revanced-cli" ]; then
+  if [ "$cliRepoSlug" == "MorpheApp/morphe-desktop" ] || [ "$cliRepoSlug" == "ReVanced/revanced-cli" ] || [ "$cliRepoSlug" == "Reseam/reseam" ]; then
     [ -f $workingDir/body.md ] || cp "$workingDir/apps/${app}/notes.md" $workingDir/body.md
     #cfgUrl="https://github.com/$GITHUB_REPOSITORY/blob/main/apps%2F$urlEncApp%2Fsettings.txt"
     #rawCfgUrl="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/refs/heads/main/apps/$urlEncApp/settings.txt"
@@ -394,12 +407,17 @@ mkBody() {
 
 buildApp() {
   getAss
+  [ "$cliRepoSlug" == "Reseam/reseam" ] && chmod +x $cliPath
   [ "$appVer" == "null" ] && getAppVer
   loadPtch
   foundGmsPtch=false; modPtchrArgs=false
   if grep -q "GmsCore" <<< "${ptchrArgs[@]}"; then
     foundGmsPtch=true
-    [ "$cliVer" == "null" ] && { inc="-e"; ex="-d"; } || { inc="-i"; ex="-e"; }
+    if [ "$cliVer" == "null" ]; then
+      [ "$cliRepoSlug" == "Reseam/reseam" ] && { inc="--enable"; ex="--disable"; } || { inc="-e"; ex="-d"; }
+    else
+      inc="-i"; ex="-e"
+    fi
     for ((i=0; i<${#ptchrArgs[@]}; i++)); do
       grep -q "GmsCore" <<< "${ptchrArgs[i]}" && { gmsIdx=$i; gmsPtch="${ptchrArgs[i]}"; break; }
     done

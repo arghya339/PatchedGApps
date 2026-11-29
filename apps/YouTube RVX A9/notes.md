@@ -3,8 +3,8 @@
 #### 🔍App varient
 </summary>
 
-▶️[YouTube-RVX-A9_vappVer_vptchVer_gf_universal.apk](../../releases/download/YouTube-RVX-A9_vptchVer/YouTube-RVX-A9_vappVer_vptchVer_gf_universal.apk)
-📦[YouTube-RVX-A9_vappVer_vptchVer_gf_universal.zip](../../releases/download/YouTube-RVX-A9_vptchVer/YouTube-RVX-A9_vappVer_vptchVer_gf_universal.zip)
+▶️[YouTube-RVX-A9_v21.23.492_vptchVer_gf_universal.apk](../../releases/download/YouTube-RVX-A9_vptchVer/YouTube-RVX-A9_v21.23.492_vptchVer_gf_universal.apk)
+📦[YouTube-RVX-A9_v21.23.492_vptchVer_gf_universal.zip](../../releases/download/YouTube-RVX-A9_vptchVer/YouTube-RVX-A9_v21.23.492_vptchVer_gf_universal.zip)
 </details>
 
 <details><summary>
@@ -36,7 +36,7 @@ Install [YTDLnis](https://github.com/deniscerri/ytdlnis/releases) for Download a
 #### 🎭ROOT Method
 </summary>
 
-📦[YouTube-RVX-A9_vappVer_vptchVer_gf_universal.zip](../../releases/download/YouTube-RVX-A9_vptchVer/YouTube-RVX-A9_vappVer_vptchVer_gf_universal.zip): flash from [Magisk](https://github.com/topjohnwu/Magisk/releases)/[KernelSU](https://github.com/tiann/KernelSU)/[APatch](https://github.com/bmax121/APatch)/[MMRL](https://github.com/DerGoogler/MMRL/releases).
+📦[YouTube-RVX-A9_v21.23.492_vptchVer_gf_universal.zip](../../releases/download/YouTube-RVX-A9_vptchVer/YouTube-RVX-A9_v21.23.492_vptchVer_gf_universal.zip): flash from [Magisk](https://github.com/topjohnwu/Magisk/releases)/[KernelSU](https://github.com/tiann/KernelSU)/[APatch](https://github.com/bmax121/APatch)/[MMRL](https://github.com/DerGoogler/MMRL/releases).
 
 Use 🚫[UpdateLocker](https://github.com/Xposed-Modules-Repo/ru.mike.updatelocker) [Vector](https://github.com/JingMatrix/Vector/releases)/[Xposed](https://github.com/ElderDrivers/EdXposed) module to block auto-update YouTube via Play Store if you are using -module.zip/-cs.apk
 om/JingMatrix/Vector/releases)/[Xposed](https://github.com/ElderDrivers/EdXposed) module to block auto-update YouTube via Play Store if you are using -module.zip/-cs.apk
@@ -101,7 +101,7 @@ ex⁴ if Your Device 'Architecture x86' then download `x86.apk`
 #### ⚙️Configuration Guide
 </summary>
 
-Download [settings.txt](../../blob/main/apps%2FYouTube%20RVX%20A8%2Fsettings.txt) then Open `YouTube RVX` > tap on `Avatar` menu > `Settings` > `RVX` > `Miscellaneous` > `Import/Export settings` > choose `Import settings from file` & select downloaded `settings.txt` > `RESTART`.
+Download [settings.txt](../../blob/main/apps%2FYouTube%20RVX%20A9%2Fsettings.txt) then Open `YouTube RVX` > tap on `Avatar` menu > `Settings` > `RVX` > `Miscellaneous` > `Import/Export settings` > choose `Import settings from file` & select downloaded `settings.txt` > `RESTART`.
 </details>
 
 <details><summary>

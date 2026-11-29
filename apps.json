@@ -75,6 +75,51 @@
     "mkMod": true
   },
   {
+    "app": "YouTube Reseam",
+    "cliSrc": "https://github.com/Reseam/reseam",
+    "cliAssRgx": "reseam-linux-x64",
+    "cliVer": null,
+    "intSrc": null,
+    "ptchSrc": "https://github.com/Reseam/patches",
+    "ptchAssRgx": "reseam-patches.reseam",
+    "pkg": "com.google.android.youtube",
+    "appVer": null,
+    "abilist": [
+      "universal"
+    ],
+    "mkMod": true
+  },
+  {
+    "app": "YouTube Reseam A9",
+    "cliSrc": "https://github.com/Reseam/reseam",
+    "cliAssRgx": "reseam-linux-x64",
+    "cliVer": null,
+    "intSrc": null,
+    "ptchSrc": "https://github.com/Reseam/patches",
+    "ptchAssRgx": "reseam-patches.reseam",
+    "pkg": "com.google.android.youtube",
+    "appVer": "21.23.492",
+    "abilist": [
+      "universal"
+    ],
+    "mkMod": true
+  },
+  {
+    "app": "YouTube Reseam A8",
+    "cliSrc": "https://github.com/Reseam/reseam",
+    "cliAssRgx": "reseam-linux-x64",
+    "cliVer": null,
+    "intSrc": null,
+    "ptchSrc": "https://github.com/Reseam/patches",
+    "ptchAssRgx": "reseam-patches.reseam",
+    "pkg": "com.google.android.youtube",
+    "appVer": "20.26.46",
+    "abilist": [
+      "universal"
+    ],
+    "mkMod": true
+  },
+  {
     "app": "YouTube RV",
     "cliSrc": "https://github.com/ReVanced/revanced-cli",
     "cliAssRgx": "revanced-cli-*-all.jar",
@@ -163,6 +208,24 @@
     "intSrc": null,
     "ptchSrc": "https://github.com/anddea/revanced-patches",
     "ptchAssRgx": "patches-*.mpp",
+    "pkg": "com.google.android.apps.youtube.music",
+    "appVer": null,
+    "abilist": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64",
+      "x86"
+    ],
+    "mkMod": true
+  },
+  {
+    "app": "YT Music Reseam",
+    "cliSrc": "https://github.com/Reseam/reseam",
+    "cliAssRgx": "reseam-linux-x64",
+    "cliVer": null,
+    "intSrc": null,
+    "ptchSrc": "https://github.com/Reseam/patches",
+    "ptchAssRgx": "reseam-patches.reseam",
     "pkg": "com.google.android.apps.youtube.music",
     "appVer": null,
     "abilist": [

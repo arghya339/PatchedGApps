@@ -3,8 +3,8 @@
 #### 🔍App varient
 </summary>
 
-▶️[Photos-Morphe-A6_vappVer_vptchVer_universal.apk](../../releases/download/Photos-Morphe-A6_vptchVer/Photos-Morphe-A6_vappVer_vptchVer_universal.apk)
-📦[Photos-Morphe-A6_vappVer_vptchVer_universal.zip](../../releases/download/Photos-Morphe-A6_vptchVer/Photos-Morphe-A6_vappVer_vptchVer_universal.zip)
+▶️[Photos-Morphe-A6_v7.80.0.929302933_vptchVer_universal.apk](../../releases/download/Photos-Morphe-A6_vptchVer/Photos-Morphe-A6_v7.80.0.929302933_vptchVer_universal.apk)
+📦[Photos-Morphe-A6_v7.80.0.929302933_vptchVer_universal.zip](../../releases/download/Photos-Morphe-A6_vptchVer/Photos-Morphe-A6_v7.80.0.929302933_vptchVer_universal.zip)
 </details>
 
 <details><summary>
@@ -34,7 +34,7 @@ Install 🧩[MicroG-RE](https://github.com/MorpheApp/MicroG-RE/releases/) for no
 #### 🎭ROOT Method
 </summary>
 
-📦[Photos-Morphe-A6_vappVer_vptchVer_universal.zip](../../releases/download/Photos-Morphe-A6_vptchVer/Photos-Morphe-A6_vappVer_vptchVer_universal.zip): flash from [Magisk](https://github.com/topjohnwu/Magisk/releases)/[KernelSU](https://github.com/tiann/KernelSU)/[APatch](https://github.com/bmax121/APatch)/[MMRL](https://github.com/DerGoogler/MMRL/releases).
+📦[Photos-Morphe-A6_v7.80.0.929302933_vptchVer_universal.zip](../../releases/download/Photos-Morphe-A6_vptchVer/Photos-Morphe-A6_v7.80.0.929302933_vptchVer_universal.zip): flash from [Magisk](https://github.com/topjohnwu/Magisk/releases)/[KernelSU](https://github.com/tiann/KernelSU)/[APatch](https://github.com/bmax121/APatch)/[MMRL](https://github.com/DerGoogler/MMRL/releases).
 
 Use 🚫[UpdateLocker](https://github.com/Xposed-Modules-Repo/ru.mike.updatelocker) [Vector](https://github.com/JingMatrix/Vector/releases)/[Xposed](https://github.com/ElderDrivers/EdXposed) module to block auto-update Photos via Play Store if you are using *_universal.zip
 *[Morphe Manager](https://github.com/MorpheApp/morphe-manager/releases): arm64-v8a + armeabi-v7a only
@@ -50,7 +50,7 @@ Use 🚫[UpdateLocker](https://github.com/Xposed-Modules-Repo/ru.mike.updatelock
 </summary>
 
 #### 🪐Universal Guide
-▶️Download & Install [Photos-Morphe-A6_vappVer_vptchVer_universal.apk](../../releases/download/Photos-Morphe-A6_vptchVer/Photos-Morphe-A6_vappVer_vptchVer_universal.apk)
+▶️Download & Install [Photos-Morphe-A6_v7.80.0.929302933_vptchVer_universal.apk](../../releases/download/Photos-Morphe-A6_vptchVer/Photos-Morphe-A6_v7.80.0.929302933_vptchVer_universal.apk)
 </details>
 
 <details><summary>

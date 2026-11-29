@@ -34,6 +34,9 @@ Morphe|10~17|[[⤓]](../../releases?q=YouTube+Morphe&expanded=false)|Hide ads|[<
 Morphe A9|9|[[⤓]](../../releases?q=YouTube+Morphe+A9&expanded=false)|Hide ads|[</>](https://github.com/MorpheApp/morphe-patches)
 RVX|9~17|[[⤓]](../../releases?q=YouTube+RVX&expanded=false)|Hide ads|[</>](https://github.com/anddea/revanced-patches)
 RVX A8|8|[[⤓]](../../releases?q=YouTube+RVX+A8&expanded=false)|Hide ads|[</>](https://github.com/anddea/revanced-patches)
+Reseam|10~17|[[⤓]](../../releases?q=YouTube+Reseam&expanded=false)|Hide ads|[</>](https://github.com/Reseam/patches)
+Reseam A9|9|[[⤓]](../../releases?q=YouTube+Reseam+A9&expanded=false)|Hide ads|[</>](https://github.com/Reseam/patches)
+Reseam A8|8|[[⤓]](../../releases?q=YouTube+Reseam+A8&expanded=false)|Hide ads|[</>](https://github.com/Reseam/patches)
 RV|8~17|[[⤓]](../../releases?q=YouTube+RV+prerelease%3Atrue&expanded=false)|Hide ads|[</>](https://gitlab.com/ReVanced/revanced-patches)
 RVX A6-7|6~7|[[⤓]](../../releases?q=YouTube+RVX+A6-7&expanded=false)|Hide ads|[</>](https://github.com/kitadai31/revanced-patches-android6-7)
 RVX A5|5|[[⤓]](../../releases?q=YouTube+RVX+A5+v16.40.36&expanded=false)|Hide ads|[</>](https://github.com/d4n3436/revanced-patches-android5)
@@ -45,6 +48,7 @@ YT Music|Android|Link|Features|SrcCode
 Morphe|9~17|[[⤓]](../../releases?q=YT+Music+Morphe&expanded=false)|Hide ads|[</>](https://github.com/MorpheApp/morphe-patches)
 Morphe A8|8|[[⤓]](../../releases?q=YT+Music+Morphe+A8&expanded=false)|Hide ads|[</>](https://github.com/MorpheApp/morphe-patches)
 RVX|8~17|[[⤓]](../../releases?q=YT+Music+RVX&expanded=false)|Hide ads|[</>](https://github.com/anddea/revanced-patches)
+Reseam|8~17|[[⤓]](../../releases?q=YT+Music+Reseam&expanded=false)|Hide ads|[</>](https://github.com/Reseam/patches)
 RV|8~17|[[⤓]](../../releases?q=YT+Music+RV&expanded=false)|Hide ads|[</>](https://gitlab.com/ReVanced/revanced-patches)
 RVX A7|7|[[⤓]](../../releases?q=YT+Music+RVX+A7&expanded=false)|Hide ads|[</>](https://github.com/inotia00/revanced-patches)
 RVX A5-6|5~6|[[⤓]](../../releases?q=YT+Music+RVX+A5-6&expanded=false)|Hide ads|[</>](https://github.com/inotia00/revanced-patches)
@@ -81,6 +85,7 @@ PatchedGApps/
 │       └── build.yml     # GitHub Actions workflow to trigger build script in cloud runner
 ├── build.sh              # Primary build (patching) automation script
 ├── ks.keystore           # Keystore file (binary) for Signing APK
+├── ks.p12                # PKCS#12 (withEC) type keystore
 ├── apps.json             # App configurations (repo sources, and target ABIs, ..)
 └── apps/
     └── <AppName>/        # Per-app patch parameters, options, and OTA JSONs
@@ -103,4 +108,5 @@ This project is open-source and free. If you enjoy using it, consider buying me 
 - [ReVanced](https://github.com/ReVanced) - ReVanced CLI, Patches, and Integrations
 - [inotia00](https://github.com/inotia00) - ReVanced Extended (RVX)
 - [Morphe](https://github.com/MorpheApp) - Morphe CLI and Patches
+- [Reseam](https://github.com/Reseam) - Reseam CLI & Patches
 - [j-hc](https://github.com/j-hc) - ReVanced Magisk Module base setup
