@@ -1,0 +1,4 @@
+--enable "GmsCore support"
+--option "Custom branding.customName=YT Music Reseam.customIcon=morphe_branding/music/launcher/google_family"
+--enable "Disable Play Store updates"
+--enable "Report Play Store as installer"
