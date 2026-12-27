@@ -1,0 +1,5 @@
+--enable "GmsCore support"
+--option "Custom branding.customName=YouTube Reseam.customIcon=morphe_branding/youtube/launcher/google_family"
+--option "Theme.materialYou=true"
+--enable "Disable Play Store updates"
+--enable "Report Play Store as installer"
